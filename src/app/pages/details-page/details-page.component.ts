@@ -1,3 +1,4 @@
+import { CatalogViewsService } from '../../services/catalog-views.service';
 import { Component, inject, OnInit, HostListener, PLATFORM_ID, DestroyRef } from '@angular/core';
 import { A11yModule } from '@angular/cdk/a11y';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -53,6 +54,8 @@ export class DetailsPageComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private document = inject(DOCUMENT);
   private detailRequest?: Subscription;
+  private views = inject(CatalogViewsService);
+  private viewEvent?: Subscription;
   public errorTitle = '';
   private route = inject(ActivatedRoute);
   private productService = inject(ProductsService);
@@ -106,8 +109,10 @@ export class DetailsPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.destroyRef.onDestroy(() => { if (this.previewVisible) this.closePreview(); });
+    this.destroyRef.onDestroy(() => this.viewEvent?.unsubscribe());
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((paramMap) => {
     this.detailRequest?.unsubscribe();
+    this.viewEvent?.unsubscribe();
     if (this.previewVisible) this.closePreview();
     this.errorTitle = '';
     this.parsedAssortmentHtml = this.parsedCharacteristicsHtml = '';
@@ -125,6 +130,7 @@ export class DetailsPageComponent implements OnInit {
             this.breadCrumbsService.pushBreadcrumb(res.name, '', false)
 
             this.productEntity = res;
+            this.viewEvent = this.views.track('products', res.id);
             this.loading = false;
             this.itemIsAdded$ = this.cartService.itemIsAdded$(res.id);
             

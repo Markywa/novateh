@@ -1,76 +1,27 @@
-.container{
-    display: flex;
-    flex-direction: column;
-    // background-color: white;
-    // padding: 10px 10px;
-    border-radius: 6px;
-    // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    align-items: center;
-    height: 395px;
-    animation: fadeIn 0.5s ease-in-out forwards;
-    height: 260px;
-
-    &-img{
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-        height: 200px;
-        border-radius: 6px;
-        background-color: white;
-        
-        &:hover {  
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); 
-        }
-    }
-
-    &-name{
-        height: 100%;
-        // align-items: center;
-        display: flex;
-        justify-content: center;
-        text-align: center;
-        // padding: 0 6px;
-        margin-top: 12px;
-    }
-    
-    & > span{
-        font-weight: 600;
-    }
-}
-
 .category-btn {
-    background-color: white;
-    color: #333333;
-    text-decoration: none;
-    padding: 12px;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    border: none;
-    border-radius: 6px;
-    font-weight: 500;
     justify-content: center;
-    width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
     min-height: 56px;
-    height: auto;
-    justify-content: center;
+    padding: 10px 12px;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
     font-size: 16px;
-    transition: all 0.3s ease;
+    line-height: 1.25;
+    transition: background-color 0.2s ease;
 
-    @media screen and (max-width: 600px) {
-        padding-inline: 6px;
+    @media (max-width: 600px) {
+        font-size: 14px;
+        min-height: 68px;
+        padding: 8px 6px;
     }
 
-    &:hover {
+    &:hover, &:focus-visible {
         background: #FCDA00;
-    }
-    
-    &.active {
-        background: #FCDA00;
-        color: #333333;
-        border-color: #FCDA00;
     }
 }

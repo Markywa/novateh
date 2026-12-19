@@ -10,55 +10,47 @@
             Открыть адрес на карте
         </a>
     </div>
-    <div class="container-popup" *ngIf="contact$ | async as contact">
+    <section class="container-popup" *ngIf="contact$ | async as contact" aria-label="Контакты">
+        <a class="wordmark" routerLink="/" aria-label="Новатех, на главную">
+            <img src="/assets/images/logo.svg" width="172" height="28" alt="Новатех">
+        </a>
         <h2 class="container-popup__title">НАШИ КОНТАКТЫ</h2>
-        <div class="container-popup__item">
+        <div class="container-popup__item" *ngIf="contact.address">
             <span>Адрес</span>
             <span>{{ contact.address }}</span>
-            <!-- <span>630007, г. Новосибирск,</span> -->
-            <!-- <span>пер. Пристанский, 2</span> -->
         </div>
-        <div class="container-popup__item">
+        <div class="container-popup__item" *ngIf="contact.schedule">
             <span>График работы</span>
             <span>{{ contact.schedule }}</span>
-            <!-- <span>ПН-ЧТ: с 9.00 до 18.00</span> -->
-            <!-- <span>ПТ: с 9.00 до 17.00</span> -->
         </div>
-        <div class="container-popup__item">
+        <div class="container-popup__item direct phone" *ngIf="contact.phone">
             <span>Телефон</span>
-            <span>{{ contact.phone }}</span>
-            <!-- <span>+7 (383) 263-20-99</span> -->
+            <a [href]="'tel:' + contact.phone">{{ contact.phone }}</a>
         </div>
-        <div class="container-popup__item">
+        <div class="container-popup__item direct" *ngIf="contact.email">
             <span>Email</span>
-            <span>{{ contact.email }}</span>
-            <!-- <span>nskteplo-sib.ru</span> -->
+            <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
         </div>
-        <div class="container-popup__item">
+        <div class="container-popup__item directions" *ngIf="contact.gis_link || contact.yandex_link">
             <span>Другие карты</span>
-            <a *ngIf="contact.gis_link" target="_blank" rel="noopener noreferrer" [href]="contact.gis_link">Мы на 2ГИС</a>
-            <a *ngIf="contact.yandex_link" target="_blank" rel="noopener noreferrer" [href]="contact.yandex_link">Мы на Яндекс.картах</a>
+            <a *ngIf="contact.gis_link" target="_blank" rel="noopener noreferrer" [href]="contact.gis_link">2ГИС</a>
+            <a *ngIf="contact.yandex_link" target="_blank" rel="noopener noreferrer" [href]="contact.yandex_link">Яндекс Карты</a>
         </div>
-    </div>
-    <div class="container-menu" *ngIf="contact$ | async as contact">
-        <div class="container-menu__info">
-            <!-- <span>Красноярск, ул.60лет Октября 78</span>
-            <span>+79832070699</span> -->
-            <span>{{ contact.address }}</span>            
+    </section>
+    <div class="container-menu">
+        <div class="container-menu__info" *ngIf="contact$ | async as contact">
+            <span>{{ contact.address }}</span>
             <a [href]="'tel:' + contact.phone" class="phone-link">
-                <span class="phone-number">
-                    {{ contact.phone }}
-                </span>
+                <span class="phone-number">{{ contact.phone }}</span>
             </a>
         </div>
-        <div class="container-menu__rout">
-            <ng-container *ngFor="let item of linkArr">
-                <a class="container-menu__rout-item" [routerLink]="item.link" routerLinkActive="active">{{ item.name }}</a>
-            </ng-container>
-        </div>
+        <nav class="container-menu__rout" aria-label="Разделы сайта">
+            <a *ngFor="let item of linkArr" class="container-menu__rout-item" [routerLink]="item.link"
+               routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ item.name }}</a>
+        </nav>
     </div>
-<div class="docs">
-    <a href="privacy-policy" target="_blank" class="social-link">Политика в отношении обработки персональных данных и конфиденциальности</a>
-    <a href="personal-data" target="_blank" class="social-link">Согласие на обработку персональных данных</a>
-</div>
+    <div class="docs">
+        <a href="/privacy-policy" target="_blank" rel="noopener">Политика конфиденциальности</a>
+        <a href="/personal-data" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+    </div>
 </div>

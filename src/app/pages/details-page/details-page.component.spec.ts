@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NO_ERRORS_SCHEMA, PLATFORM_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CatalogViewsService } from '../../services/catalog-views.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, convertToParamMap, ParamMap } from '@angular/router';
 import { EMPTY, of, Subject } from 'rxjs';
@@ -26,6 +27,7 @@ describe(`Product content rendering (${platform})`, () => {
     await TestBed.configureTestingModule({
       imports: [DetailsPageComponent],
       providers: [
+        { provide: CatalogViewsService, useValue: { track: () => undefined } },
         { provide: PLATFORM_ID, useValue: platform },
         { provide: ActivatedRoute, useValue: { paramMap: params } },
         { provide: ProductsService, useValue: { getProductDetails$: getProduct } },

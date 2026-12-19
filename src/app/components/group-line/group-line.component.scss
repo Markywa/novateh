@@ -1,7 +1,13 @@
 .container{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
     gap: 12px;
+
+    app-group-card {
+        display: grid;
+        min-width: 0;
+    }
 
     @media screen and (max-width: 1140px) {
         grid-template-columns: repeat(3, 1fr);
@@ -10,15 +16,7 @@
     @media screen and (max-width: 900px) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
-        app-group-card {
-            display: grid;
-            text-align: center;
-            overflow-wrap: anywhere;
-        }
+        gap: 8px;
     }
-
-    // @media screen and (max-width: 615px) {
-    //     grid-template-columns: repeat(1, 1fr);
-    // }
 }
 

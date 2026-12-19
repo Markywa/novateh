@@ -8,6 +8,9 @@
     } @else if(groupEntity) {
         <div class="container-categories">
             <h1 class="main-title">{{ groupEntity.category.seo.h1 || groupEntity.category.name }}</h1>
+            @if (groupEntity.children?.length) {
+                <app-group-line [groupList]="groupEntity.children || []"></app-group-line>
+            }
             <app-product-line [productList]="groupEntity.products"></app-product-line>
         </div>
     }

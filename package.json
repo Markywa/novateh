@@ -10,6 +10,7 @@
     "test:seo": "ng test --configuration=seo --watch=false --browsers=ChromeHeadless --include=src/app/services/seo/**/*.spec.ts",
     "test:product-description": "ng test --configuration=seo --watch=false --browsers=ChromeHeadless --include=src/app/pages/details-page/details-page.component.spec.ts",
     "test:seo:ssr": "node scripts/seo-smoke.mjs",
+    "test:catalog-views": "ng test --configuration=seo --watch=false --browsers=ChromeHeadless --include=src/app/services/catalog-views.service.spec.ts",
     "serve:ssr:novateh": "node dist/novateh/server/server.mjs"
   },
   "private": true,

@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 
 export type TGroupsContent = {
     id: number,
-    parent_id: number,
+    parent_id: number | null,
     name: string,
     slug: string,
     description: string,
@@ -16,6 +16,7 @@ export type TGroupsContent = {
 
 export type TGroupsPageContent = {
   category: TGroupsContent,
+  children?: TGroupsContent[];
   products: TProductsContent[];
 }
 
@@ -26,7 +27,7 @@ export class GroupsService {
   private http = inject(HttpClient);
 
   getGroupsList$(name?: string): Observable<TGroupsContent[]> {
-    let httpParams = new HttpParams()
+    let httpParams = new HttpParams().set('roots_only', true)
     if(name){
       httpParams = httpParams.append('name', name)
     }

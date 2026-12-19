@@ -264,7 +264,7 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
         return;
       }
 
-      const markerPixel: [number, number] = mapSize[0] < 600
+      const markerPixel: [number, number] = mapSize[0] <= 768
         ? [mapSize[0] / 2, mapSize[1] / 2]
         : [mapSize[0] * 0.3, mapSize[1] / 2];
       view.centerOn(projectedCoordinates, mapSize, markerPixel);

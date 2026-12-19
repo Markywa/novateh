@@ -1,4 +1,6 @@
 import { Subscription } from 'rxjs';
+import { CatalogViewsService } from '../../services/catalog-views.service';
+import { GroupLineComponent } from '../../components/group-line/group-line.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Component, inject, OnInit, DestroyRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -18,6 +20,7 @@ import { SeoService } from '../../services/seo/seo.service';
     CommonModule,
     AngularSvgIconModule,
     ProductLineComponent,
+    GroupLineComponent,
     BreadCrumbsComponent,
     LoaderComponent
   ],
@@ -27,6 +30,8 @@ import { SeoService } from '../../services/seo/seo.service';
 export class GroupPageComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private detailRequest?: Subscription;
+  private views = inject(CatalogViewsService);
+  private viewEvent?: Subscription;
     private route = inject(ActivatedRoute);
     private groupsService = inject(GroupsService);
     private router = inject(Router);
@@ -38,9 +43,11 @@ export class GroupPageComponent implements OnInit {
     
   
     ngOnInit(): void {
+      this.destroyRef.onDestroy(() => this.viewEvent?.unsubscribe());
       this.loading = true;
       this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((paramMap) => {
           this.detailRequest?.unsubscribe();
+          this.viewEvent?.unsubscribe();
           this.loading = true;
           this.errorTitle = '';
           const slug = paramMap.get('slug');
@@ -49,6 +56,7 @@ export class GroupPageComponent implements OnInit {
               this.detailRequest = this.groupsService.getGroupDetailsPage$(slug).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
                   next: (res) => {
                     this.groupEntity = res;
+                    this.viewEvent = this.views.track('groups', res.category.id);
                     this.seoService.updateSeo(res.category.seo);
                     this.seoService.breadcrumbs([
                       { title: 'Каталог', url: '/catalog' },

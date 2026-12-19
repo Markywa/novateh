@@ -1,5 +1,5 @@
 <div class="container">
-    @for(item of groupList; track groupList){
+    @for(item of groupList; track item.id){
         <app-group-card [groupItem]="item"></app-group-card>
     }
 </div>
