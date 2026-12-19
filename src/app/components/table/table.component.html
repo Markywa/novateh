@@ -1,9 +1,10 @@
-<div class="container">
+<div class="assortment-section catalog-rich-text">
+    <div class="spec-scroll" [class.pair]="!hasUnits" tabindex="0">
     <table>
         <thead>
             <tr>
                 <th>Техническая характеристика</th>
-                <th>Единица измерения</th>
+                @if (hasUnits) { <th>Единица измерения</th> }
                 <th>Значение</th>
             </tr>
         </thead>
@@ -13,9 +14,7 @@
                 <td>
                     {{item.name}}
                 </td>
-                <td>
-                    {{ item.unit }}
-                </td>
+                @if (hasUnits) { <td>{{ item.unit }}</td> }
                 <td>
                     {{item.value}}
                 </td>
@@ -24,5 +23,6 @@
             
         </tbody>
     </table>
+    </div>
 
 </div>

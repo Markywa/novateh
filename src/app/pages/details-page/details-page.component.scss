@@ -44,7 +44,7 @@
     }
     &-content{ 
         display: grid;
-        grid-template-columns: 1fr 2fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
         gap: 32px;
         &__img{
             // Keep the photo panel at carousel height, independent of the description.
@@ -67,6 +67,7 @@
         }
         &__wrap{
             display: grid;
+            min-width: 0;
             grid-template-rows: 1fr auto;
             gap: 16px;
             // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -865,32 +866,11 @@
 }
 
 .assortment-section {
+    min-width: 0;
+    padding: clamp(10px, 2vw, 22px);
     background: white;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    padding: 8px;
-    overflow-y: auto;
-    
-    .assortment-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        
-        .assortment-item {
-            font-size: 14px;
-            line-height: 1.5;
-            color: #333;
-            padding: 4px 0;
-            border-bottom: 1px solid #f0f0f0;
-            
-            &:last-child {
-                border-bottom: none;
-            }
-        }
-    }
-  }
-
-
+}
 
 @media screen and (max-width: 768px) {
   .modal-nav {

@@ -55,8 +55,8 @@ export type TProductMedia = {
 export type TProductAttributes = {
   id: number,
   name: string,
-  unit: string,
-  value: number
+  unit: string | null,
+  value: string | number | null
 }
 
 export type TCatalogProductsPage = {

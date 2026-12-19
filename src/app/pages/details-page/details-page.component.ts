@@ -19,8 +19,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { SeoService } from '../../services/seo/seo.service';
 import { BreadCrumbsService } from '../../services/bread-crumbs/bread-crumbs.service';
 import { AgentsService } from '../../services/agents/agents.service';
-import { SafeHtmlPipe } from '../../services/pipes/safe-html/safe-html.pipe';
-import { cleanRichHtml } from '../../services/pipes/safe-html/rich-html';
+import { productTables } from './product-tables';
 import { AnalyticsService } from '../../services/analytics/analytics.service';
 
 interface MediaGalleryItem {
@@ -44,8 +43,7 @@ interface MediaGalleryItem {
     CommonModule,
     CarouselComponent,
     TableComponent,
-    LoaderComponent,
-    SafeHtmlPipe
+    LoaderComponent
   ],
   templateUrl: './details-page.component.html',
   styleUrl: './details-page.component.scss'
@@ -81,6 +79,9 @@ export class DetailsPageComponent implements OnInit {
   
   public parsedAssortmentHtml: SafeHtml = '';
   public parsedCharacteristicsHtml: SafeHtml = '';
+  public extraAttributes: TProductCardDetails['attributes'] = [];
+  public hasSpecsTable = false;
+  public hasAssortmentTable = false;
   public breadScrumbs: any[] = [];
   
   previewVisible = false;
@@ -134,13 +135,13 @@ export class DetailsPageComponent implements OnInit {
             this.loading = false;
             this.itemIsAdded$ = this.cartService.itemIsAdded$(res.id);
             
-            if (res.assortment_html) {
-              this.parsedAssortmentHtml = this.parseAssortmentHtml(res.assortment_html);
-            }
-
-            if (res.characteristics_html) {
-              this.parsedCharacteristicsHtml = this.parseAssortmentHtml(res.characteristics_html);
-            }
+            const specs = productTables(this.document, this.sanitizer, res.characteristics_html, res.attributes || []);
+            const assortment = productTables(this.document, this.sanitizer, res.assortment_html);
+            this.parsedCharacteristicsHtml = specs.html;
+            this.extraAttributes = specs.attributes;
+            this.hasSpecsTable = specs.hasTable || specs.attributes.length > 0;
+            this.parsedAssortmentHtml = assortment.html;
+            this.hasAssortmentTable = assortment.hasTable;
 
             if (res.media_list) {
               this.carouselItems = [];
@@ -164,10 +165,6 @@ export class DetailsPageComponent implements OnInit {
         console.warn('ID не найден в параметрах URL');
       }
     });
-  }
-
-  private parseAssortmentHtml(html: string): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(cleanRichHtml(this.document, this.sanitizer, html));
   }
 
   private initGallery(product: TProductCardDetails): void {

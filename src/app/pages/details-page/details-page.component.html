@@ -20,7 +20,7 @@
                     </app-carousel>
                 </div>
                 <div class="container-content__wrap">
-                    <div class="container-content__desc" [innerHTML]="productEntity.description"></div>
+                    <div class="container-content__desc product-copy" [class.plain-copy]="!productEntity.description?.includes('<')" [innerHTML]="productEntity.description"></div>
                     <div class="container-content__info">
                         @if(productEntity.price){
                             <span class="container-content__info-price">{{ productEntity.price | number:'1.2-2'}} {{ productEntity.currency }}</span>
@@ -44,7 +44,7 @@
                 <button class="container-switcher__item" [class.active]="activeView === 'view4'" (click)="switchView('view4')">Фото и видео о товаре</button>
             </div>
 
-            @if((activeView === 'view1' && productEntity.characteristics_html) || (activeView === 'view2' && productEntity.assortment_html)) {
+            @if((activeView === 'view1' && hasSpecsTable) || (activeView === 'view2' && hasAssortmentTable)) {
                 <button type="button" class="table-density" [attr.aria-pressed]="compactTables" (click)="compactTables = !compactTables">
                     {{ compactTables ? 'Обычный размер таблиц' : 'Уменьшить таблицы' }}
                 </button>
@@ -53,12 +53,12 @@
                 <div *ngSwitchCase="'view1'">
                     @if(productEntity.characteristics_html || productEntity.attributes && productEntity.attributes.length > 0){
                         <div class="container-sections__wrap">
-                            @if(productEntity.attributes && productEntity.attributes.length > 0) {
-                                <app-table [tableList]="productEntity.attributes"></app-table>
+                            @if(extraAttributes.length) {
+                                <app-table [tableList]="extraAttributes"></app-table>
                             }
                             @if(productEntity.characteristics_html) {
                                 <div class="assortment-section">
-                                    <div class="catalog-rich-text" [innerHTML]="parsedCharacteristicsHtml | safeHtml"></div>
+                                    <div class="catalog-rich-text" [innerHTML]="parsedCharacteristicsHtml"></div>
                                 </div>
                             }
                         </div>
@@ -70,9 +70,8 @@
                 </div>
                 <div *ngSwitchCase="'view2'">
                     @if(productEntity.assortment_html){
-                        <!-- <app-table [tableList]="productEntity.attributes"></app-table> -->
                         <div class="assortment-section">
-                            <div class="catalog-rich-text" [innerHTML]="parsedAssortmentHtml | safeHtml"></div>
+                            <div class="catalog-rich-text" [innerHTML]="parsedAssortmentHtml"></div>
                         </div>
                     } @else {
                         <div class="certificates-empty">

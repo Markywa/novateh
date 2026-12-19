@@ -138,6 +138,12 @@ describe(`Product content rendering (${platform})`, () => {
   }
 
   for (const assortment of [false, true]) {
+    it('confines wide tables without wrapping the surrounding text', () => {
+      const element = renderTable('<p>Before</p><table><tr><td>A</td><td>B</td><td>C</td><td>D</td></tr></table><p>After</p>', assortment);
+      expect(element.querySelector('.spec-scroll.wide table')?.textContent).toBe('ABCD');
+      expect(element.querySelector('.spec-scroll p')).toBeNull();
+    });
+
     it(`keeps editor column widths and merged cells in ${assortment ? 'assortment' : 'characteristics'}`, () => {
       const element = renderTable('<table><caption>Sizes</caption><colgroup><col style="width: 41%;"><col span="2" style="width: 29.5%;"></colgroup><tbody><tr style="height: 24px;"><td rowspan="2" style="background-color: #fffcda;">Size</td><td colspan="2">100</td></tr><tr><td>200</td><td>300</td></tr></tbody><tfoot><tr><td colspan="3">Total</td></tr></tfoot></table>', assortment);
       expect(element.querySelectorAll('colgroup > col').length).toBe(2);
@@ -155,6 +161,26 @@ describe(`Product content rendering (${platform})`, () => {
     const element = renderTable('<table><tbody><tr><td><p>First <strong>bold</strong> last</p><p>&nbsp;</p></td></tr></tbody></table>');
     expect(element.querySelector('p')!.textContent).toBe('First bold last');
     expect(element.querySelectorAll('p')[1].textContent).toBe('\u00a0');
+  });
+
+  it('only hides exact attribute pairs already shown in the HTML', () => {
+    fixture.componentInstance.productEntity.attributes = [
+      { id: 1, name: 'Weight', value: 10, unit: '' },
+      { id: 2, name: 'Weight', value: 20, unit: '' },
+      { id: 3, name: 'Weight', value: 10, unit: 'kg' },
+    ];
+    renderTable('<table><tr><td>Weight:</td><td>10</td></tr></table>');
+    expect(fixture.componentInstance.extraAttributes.map(a => a.id)).toEqual([2, 3]);
+    expect(fixture.componentInstance.productEntity.attributes.length).toBe(3);
+  });
+
+  it('recognizes units in superscript without collapsing distinct quantities', () => {
+    fixture.componentInstance.productEntity.attributes = [
+      { id: 1, name: 'Density A', value: '1.3 г/см 3', unit: null },
+      { id: 2, name: 'Density A', value: '1.3 г/см 2', unit: null },
+    ];
+    renderTable('<table><tr><td>Density<br>A</td><td>1.3 г/см<sup>3</sup></td></tr></table>');
+    expect(fixture.componentInstance.extraAttributes.map(a => a.id)).toEqual([2]);
   });
 
   it('keeps small editor images proportionate and aligned without stretching', () => {

@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { TProductAttributes } from '../../services/products-service/products.service';
 
 @Component({
   selector: 'app-table',
@@ -8,5 +9,9 @@ import { Component, Input } from '@angular/core';
   styleUrl: './table.component.scss'
 })
 export class TableComponent {
-  @Input() tableList!: any[]
+  @Input() tableList: TProductAttributes[] = [];
+
+  get hasUnits(): boolean {
+    return this.tableList.some(item => !!item.unit);
+  }
 }

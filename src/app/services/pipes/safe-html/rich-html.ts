@@ -8,7 +8,8 @@ const STYLES = new Set('width height min-width max-width min-height max-height m
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 // Share an explicit editor allowlist between SSR and the browser.
-export function cleanRichHtml(doc: Document, sanitizer: DomSanitizer, html: string, hideImages = false): string {
+export function cleanRichHtml(doc: Document, sanitizer: DomSanitizer, html: string, hideImages = false,
+                              wrapTable?: (table: HTMLElement, safeMarkup: string) => string): string {
   // Template contents are inert: parsing must not fire image handlers/requests.
   const root = doc.createElement('template');
   root.innerHTML = html;
@@ -42,7 +43,9 @@ export function cleanRichHtml(doc: Document, sanitizer: DomSanitizer, html: stri
     if (tag === 'img') styles.push('max-width:100%', 'height:auto');
     if (styles.length) attrs.push(`style="${escape(styles.join(';'))}"`);
     const open = `<${tag}${attrs.length ? ' ' + attrs.join(' ') : ''}>`;
-    return ['img', 'br', 'hr', 'col'].includes(tag) ? open : open + children(node) + `</${tag}>`;
+    if (['img', 'br', 'hr', 'col'].includes(tag)) return open;
+    const markup = open + children(node) + `</${tag}>`;
+    return tag === 'table' && wrapTable ? wrapTable(el, markup) : markup;
   }
   return children(root.content || root);
 }
