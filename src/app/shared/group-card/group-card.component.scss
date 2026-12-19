@@ -21,6 +21,11 @@
         padding: 8px 6px;
     }
 
+    @media (max-width: 359px) {
+        font-size: 13px;
+        padding-inline: 4px;
+    }
+
     &:hover, &:focus-visible {
         background: #FCDA00;
     }

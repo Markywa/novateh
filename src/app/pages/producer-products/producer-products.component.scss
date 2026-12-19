@@ -85,6 +85,10 @@
     .category-btn { min-height: 68px; padding: 8px 6px; line-height: 1.25; overflow-wrap: anywhere; }
 }
 
+@media (max-width: 359px) {
+    .category-btn { font-size: 13px; padding-inline: 4px; }
+}
+
 .error-message {
     display: flex;
     justify-content: center;
