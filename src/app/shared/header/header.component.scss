@@ -279,6 +279,12 @@
 }
 
 @media (max-width: 850px) {
+    // SSR renders the desktop header until the viewport is known.
+    .desktop-logo > svg {
+        width: min(190px, 46vw);
+        height: auto;
+    }
+
     .menu-btn {
         display: block; 
     }

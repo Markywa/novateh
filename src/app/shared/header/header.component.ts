@@ -13,12 +13,14 @@ import { environment } from '../../../environments/environment';
 import { AnalyticsService } from '../../services/analytics/analytics.service';
 import { ContactsService } from '../../services/contacts/contacts.service';
 import { NavigationService } from '../../services/navigation/navigation.service';
+import { ProductSummaryPipe } from '../../services/pipes/product-summary.pipe';
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [
     CommonModule,
+    ProductSummaryPipe,
     RouterLinkActive,
     AngularSvgIconModule,
     RouterLink,

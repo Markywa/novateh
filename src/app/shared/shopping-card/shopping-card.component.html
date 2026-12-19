@@ -13,7 +13,7 @@
                 <span class="product-name">{{ product.name }}</span>
                 <span class="product-sku" *ngIf="product.sku">Арт.: {{ product.sku }}</span>
             </div>
-            <span class="wrap-text">{{ product.description }}</span>
+            <span class="wrap-text">{{ product.description | productSummary }}</span>
             
             <!-- Блок с атрибутами товара -->
             <!-- <div class="product-attributes" *ngIf="product.attributes?.length">

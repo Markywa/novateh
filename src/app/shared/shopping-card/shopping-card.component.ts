@@ -2,12 +2,13 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Добавьте для *ngIf и пайпов
 import { CartService } from '../../services/cart-service/cart.service';
+import { ProductSummaryPipe } from '../../services/pipes/product-summary.pipe';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-shopping-card',
   standalone: true,
-  imports: [CommonModule], // Добавлен CommonModule для *ngIf и number pipe
+  imports: [CommonModule, ProductSummaryPipe],
   templateUrl: './shopping-card.component.html',
   styleUrl: './shopping-card.component.scss'
 })

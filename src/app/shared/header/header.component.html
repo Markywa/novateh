@@ -54,7 +54,7 @@
 
         <div class="container-menu">
             <a routerLink="/" *ngIf="!(isMobile$ | async)">
-                <svg-icon src="assets\images\logo.svg"></svg-icon>
+                <svg-icon class="desktop-logo" src="assets/images/logo.svg"></svg-icon>
             </a>
             <a class="default-button" routerLink="catalog">
                 <svg-icon src="assets/images/catalog.svg"></svg-icon>
@@ -131,7 +131,7 @@
                                 <div class="product-name">{{ product.name }}</div>
                                 
                                 <div class="product-description" *ngIf="product.description">
-                                {{ product.description | slice:0:80 }}{{ product.description.length > 80 ? '...' : '' }}
+                                {{ product.description | productSummary:80 }}
                                 </div>
                                 
                                 <div class="product-footer">
@@ -249,7 +249,7 @@
                     <div class="product-name">{{ product.name }}</div>
                     
                     <div class="product-description" *ngIf="product.description">
-                    {{ product.description | slice:0:80 }}{{ product.description.length > 80 ? '...' : '' }}
+                    {{ product.description | productSummary:80 }}
                     </div>
                     
                     <div class="product-footer">
