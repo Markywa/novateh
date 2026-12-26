@@ -17,5 +17,8 @@ import { CommonModule } from '@angular/common';
 })
 export class ProductCardComponent {
   @Input() productItem!: TProductsContent
+  get imagePath(): string {
+    return this.productItem.media?.[0] || '';
+  }
   environment = environment
 }

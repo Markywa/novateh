@@ -58,9 +58,13 @@ export class ProducerProductsComponent implements OnInit {
                     ]);
                     this.brandEntity = res;
                     
+                    const sections = res.categories.filter(c => c.name && c.products.length)
+                      .map(c => c.name).slice(0, 4).join(', ');
                     this.seoService.updateSeo({
-                      title: res.brand.name + ': каталог материалов | Новатех',
-                      description: res.brand.name + ' в каталоге Новатех. Товары, характеристики и фотографии. Подбор материалов и консультация в Красноярске.',
+                      title: res.brand.name + ': каталог продукции в Красноярске | Новатех',
+                      description: (sections ? res.brand.name + ': ' + sections : 'Продукция ' + res.brand.name)
+                        + '. Сравните характеристики и подберите продукцию в Новатех, Красноярск.',
+                      robots: res.categories.some(c => c.products.length) ? 'index,follow' : 'noindex,follow',
                       canonical_url: '/brand/' + res.brand.slug,
                       og_image: res.brand.media,
                     });

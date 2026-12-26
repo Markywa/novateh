@@ -1,6 +1,8 @@
-<a class="container" [routerLink]="['/product', productItem.slug]">
+<a class="container" [routerLink]="['/product', productItem.slug]" [attr.aria-label]="productItem.name">
     <div class="container-img white">
-        <img [ngClass]="{'small': !productItem.media}" class="container-img" [src]="productItem.media ? (environment.baseUrl + productItem.media[0]) : 'assets/images/no-image2.png'" alt="">
+        <img [class.small]="!imagePath" class="container-img"
+             [src]="imagePath ? environment.baseUrl + imagePath : 'assets/images/no-image2.png'"
+             [alt]="imagePath ? productItem.name : ''">
     </div>
     <span class="container-name">{{ productItem.name }}</span>
 </a>
