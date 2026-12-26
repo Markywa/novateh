@@ -27,7 +27,8 @@ export function productTables(doc: Document, sanitizer: DomSanitizer, html: stri
         rows.add(rowKey(cellText(cells[0]), cellText(cells[1])));
       }
     }
-    const type = columns > 3 ? 'wide' : columns === 2 ? 'pair' : 'regular';
+    const manual = table.getAttribute('data-table-mode') === 'manual';
+    const type = manual ? 'manual' : columns > 3 ? 'wide' : columns === 2 ? 'pair' : 'regular';
     return '<div class="spec-scroll ' + type + '" tabindex="0">' + safe + '</div>';
   });
   return {

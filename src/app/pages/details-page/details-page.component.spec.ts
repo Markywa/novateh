@@ -145,7 +145,7 @@ describe(`Product content rendering (${platform})`, () => {
     });
 
     it(`keeps editor column widths and merged cells in ${assortment ? 'assortment' : 'characteristics'}`, () => {
-      const element = renderTable('<table><caption>Sizes</caption><colgroup><col style="width: 41%;"><col span="2" style="width: 29.5%;"></colgroup><tbody><tr style="height: 24px;"><td rowspan="2" style="background-color: #fffcda;">Size</td><td colspan="2">100</td></tr><tr><td>200</td><td>300</td></tr></tbody><tfoot><tr><td colspan="3">Total</td></tr></tfoot></table>', assortment);
+      const element = renderTable('<table data-table-mode="manual"><caption>Sizes</caption><colgroup><col style="width: 41%;"><col span="2" style="width: 29.5%;"></colgroup><tbody><tr style="height: 24px;"><td rowspan="2" style="background-color: #fffcda;">Size</td><td colspan="2">100</td></tr><tr><td>200</td><td>300</td></tr></tbody><tfoot><tr><td colspan="3">Total</td></tr></tfoot></table>', assortment);
       expect(element.querySelectorAll('colgroup > col').length).toBe(2);
       expect((element.querySelector('col') as HTMLElement).style.width).toBe('41%');
       expect(element.querySelectorAll('col')[1].getAttribute('span')).toBe('2');
@@ -154,6 +154,17 @@ describe(`Product content rendering (${platform})`, () => {
       expect((element.querySelector('tr') as HTMLElement).style.height).toBe('24px');
       expect(element.querySelector('caption')!.textContent).toBe('Sizes');
       expect(element.querySelector('tfoot')).not.toBeNull();
+    });
+
+    it('applies editor styles only on the opted-in table and keeps sanitizing', () => {
+      const body = '<tr><td width="800" style="color:red;position:fixed" onclick="bad()">A</td>' +
+        '<td colspan="2"><strong>B</strong></td></tr></table>';
+      const element = renderTable('<table data-table-mode="manual">' + body +
+        '<table style="width:900px" class="legacy">' + body, assortment);
+      expect(element.querySelectorAll('.spec-scroll').length).toBe(2);
+      expect((element.querySelector('.manual td') as HTMLElement).style.cssText).toBe('color: red;');
+      expect(element.querySelector('[onclick], .legacy, .pair [style], .pair [width]')).toBeNull();
+      expect(element.querySelector('.pair td[colspan="2"] strong')?.textContent).toBe('B');
     });
   }
 
