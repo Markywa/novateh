@@ -1,48 +1,34 @@
 import { Routes } from '@angular/router';
-import { MainPageComponent } from './pages/main-page/main-page.component';
-import { AboutComponent } from './pages/about/about.component';
-import { NewsComponent } from './pages/news/news.component';
-import { ContactsComponent } from './pages/contacts/contacts.component';
-import { CatalogComponent } from './pages/catalog/catalog.component';
-import { DetailsPageComponent } from './pages/details-page/details-page.component';
-import { ProducerProductsComponent } from './pages/producer-products/producer-products.component';
-import { GroupPageComponent } from './pages/group-page/group-page.component';
-import { WelcomeComponent } from './pages/welcome/welcome.component';
-import { ShoppingCartComponent } from './pages/shopping-cart/shopping-cart.component';
-import { NewsDetailComponent } from './pages/news-detail/news-detail.component';
-import { PersonalDataComponent } from './pages/personal-data/personal-data.component';
-import { PrivacyPolicyComponent } from './pages/privacy-policy/privacy-policy.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: MainPageComponent,
+    loadComponent: () => import('./pages/main-page/main-page.component').then(m => m.MainPageComponent),
     data: { breadcrumb: 'Главная' },
     children: [
         {
             path: '',
-            component: WelcomeComponent,
+            loadComponent: () => import('./pages/welcome/welcome.component').then(m => m.WelcomeComponent),
             pathMatch: 'full'
         },
       {
         path: 'about',
-        component: AboutComponent,
+        loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
         data: { breadcrumb: 'О компании' }
       },
       {
         path: 'news',
-        component: NewsComponent,
+        loadComponent: () => import('./pages/news/news.component').then(m => m.NewsComponent),
         data: { breadcrumb: 'Новости' }
       },
       {
         path: 'news/:id',
-        component: NewsDetailComponent,
+        loadComponent: () => import('./pages/news-detail/news-detail.component').then(m => m.NewsDetailComponent),
         data: { breadcrumb: 'Новость' },
       },
       {
         path: 'contacts',
-        component: ContactsComponent,
+        loadComponent: () => import('./pages/contacts/contacts.component').then(m => m.ContactsComponent),
         data: { breadcrumb: 'Контакты' }
       },
       {
@@ -53,7 +39,7 @@ export const routes: Routes = [
       { path: 'promtehizol', redirectTo: 'brand/promtehizol', pathMatch: 'full' },
       {
         path: 'catalog',
-        component: CatalogComponent,
+        loadComponent: () => import('./pages/catalog/catalog.component').then(m => m.CatalogComponent),
         data: { breadcrumb: 'Каталог' }
       },
       {
@@ -63,35 +49,35 @@ export const routes: Routes = [
       },
       {
         path: 'shopping-cart',
-        component: ShoppingCartComponent,
+        loadComponent: () => import('./pages/shopping-cart/shopping-cart.component').then(m => m.ShoppingCartComponent),
         data: { breadcrumb: 'Корзина' }
       },
       {
         path: 'product/:id',
-        component: DetailsPageComponent,
+        loadComponent: () => import('./pages/details-page/details-page.component').then(m => m.DetailsPageComponent),
         data: { breadcrumb: 'Товар' }
       },
       {
         path: 'brand/:slug',
-        component: ProducerProductsComponent,
+        loadComponent: () => import('./pages/producer-products/producer-products.component').then(m => m.ProducerProductsComponent),
         data: { breadcrumb: 'Производитель' }
       },
       {
         path: 'group/:slug',
-        component: GroupPageComponent,
+        loadComponent: () => import('./pages/group-page/group-page.component').then(m => m.GroupPageComponent),
         data: { breadcrumb: 'Группа' }
       },
       {
         path: 'personal-data',
-        component: PersonalDataComponent,
+        loadComponent: () => import('./pages/personal-data/personal-data.component').then(m => m.PersonalDataComponent),
         data: { breadcrumb: 'Персональные данные' }
       },
       {
         path: 'privacy-policy',
-        component: PrivacyPolicyComponent,
+        loadComponent: () => import('./pages/privacy-policy/privacy-policy.component').then(m => m.PrivacyPolicyComponent),
         data: { breadcrumb: 'Политика в отношении обработки персональных данных и конфиденциальности' }
       },
-      { path: '**', component: NotFoundComponent },
+      { path: '**', loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent) },
     ]
   },
 

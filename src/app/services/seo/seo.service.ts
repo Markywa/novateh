@@ -42,9 +42,9 @@ export class SeoService {
     this.setStructuredData([]);
   }
 
-  staticPage(path: string): void {
+  staticPage(path: string, robots?: string): void {
     const page = STATIC_PAGES[path];
-    if (page) this.updateSeo({ ...page, canonical_url: path });
+    if (page) this.updateSeo({ ...page, canonical_url: path, robots: robots ?? page.robots });
   }
 
   setCanonicalUrl(path: string): void {

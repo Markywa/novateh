@@ -43,9 +43,16 @@ export class NewsComponent implements OnInit {
     ]);
 
     this.loading = true;
-    this.newsService.getNewsList$(true).subscribe((res) => {
-      this.newsList = res;
-      this.loading = false;
-    })
+    this.newsService.getNewsList$(true).subscribe({
+      next: (res) => {
+        this.newsList = res;
+        this.seoService.staticPage('/news', res.length ? 'index,follow' : 'noindex,follow');
+        this.loading = false;
+      },
+      error: () => {
+        this.seoService.pageError(503);
+        this.loading = false;
+      },
+    });
   }
 }

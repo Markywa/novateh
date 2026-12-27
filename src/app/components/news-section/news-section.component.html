@@ -7,9 +7,10 @@
     ></app-slider>
 
 
+    @if (newsList.length) {
     <div class="container-news">
         <h2>ПОСЛЕДНИЕ НОВОСТИ</h2>
-        @for(item of newsList; track newsList){
+        @for(item of newsList; track item.id){
             <div class="container-news__item">
                 <span>{{ convertDate(item.published_at) }}</span>
                 <span>{{ item.title }}</span>
@@ -19,4 +20,5 @@
             Все новости ->
         </a>
     </div>
+    }
 </div>

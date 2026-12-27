@@ -6,10 +6,12 @@
         <app-loader></app-loader>
     } @else {
     <div class="container-wrap">
-        @for(news of newsList; track newsList){
+        @for(news of newsList; track news.id){
             <app-news-card
             [newsFields]="news">
             </app-news-card>
+        } @empty {
+            <p>Пока нет опубликованных новостей.</p>
         }
     </div>
     }

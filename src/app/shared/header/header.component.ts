@@ -1,10 +1,8 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, ElementRef, HostListener, Inject, inject, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, HostListener, Inject, inject, Injector, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLinkActive } from '@angular/router';
 import { AngularSvgIconModule } from 'angular-svg-icon';
 import { RouterLink } from '@angular/router';
-import { QuestionModalComponent } from '../question-modal/question-modal.component';
-import { MatDialog } from '@angular/material/dialog';
 import { catchError, debounceTime, distinctUntilChanged, filter, finalize, first, fromEvent, map, Observable, of, retry, shareReplay, startWith, Subject, switchMap, takeUntil, tap, throttleTime, timeout } from 'rxjs';
 import { CartService } from '../../services/cart-service/cart.service';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -174,7 +172,8 @@ export class HeaderComponent {
     },
   ]
 
-  private dialog = inject(MatDialog);
+  private injector = inject(Injector);
+  private openingQuestion = false;
   private analytics = inject(AnalyticsService);
   isMenuOpen = false;
 
@@ -256,15 +255,22 @@ export class HeaderComponent {
     }
   }
 
-  sendQuestionModal(mobile?: boolean): void {
-    this.analytics.reachGoal('ym-open-leadform', { form: 'question' });
-    const dialogus = this.dialog.open(QuestionModalComponent, {
-      height: mobile ? 'auto' : '540px',
-      width: mobile ? 'auto' : '550px',
-    })
-
-    dialogus.afterClosed().subscribe(result => {
-    });
+  async sendQuestionModal(mobile?: boolean): Promise<void> {
+    if (this.openingQuestion) return;
+    this.openingQuestion = true;
+    try {
+      const [{ MatDialog }, { QuestionModalComponent }] = await Promise.all([
+        import('@angular/material/dialog'),
+        import('../question-modal/question-modal.component'),
+      ]);
+      this.injector.get(MatDialog).open(QuestionModalComponent, {
+        height: mobile ? 'auto' : '540px',
+        width: mobile ? 'auto' : '550px',
+      });
+      this.analytics.reachGoal('ym-open-leadform', { form: 'question' });
+    } finally {
+      this.openingQuestion = false;
+    }
   }
   searchControl = new FormControl('');
   searchResults$: Observable<any>;

@@ -71,6 +71,13 @@ describe('Catalog SEO', () => {
     expect(doc.querySelector('meta[property="og:image"]')!.getAttribute('content')).toMatch(/^https:\/\/nvt24.ru\//);
   });
 
+  it('keeps empty news out of search until publication', () => {
+    seo.staticPage('/news', 'noindex,follow');
+    expect(doc.querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex,follow');
+    seo.staticPage('/news');
+    expect(doc.querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('index,follow');
+  });
+
   it('returns a real noindex 404 and removes the previous canonical', () => {
     seo.staticPage('/catalog');
     seo.pageError(404);
