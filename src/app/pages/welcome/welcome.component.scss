@@ -1,3 +1,18 @@
+@media (max-width: 768px) {
+    // Keep the page heading available to screen readers without a second header above the banner.
+    h1.main-title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
 app-group-line {
     text-align: center;
 }

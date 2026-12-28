@@ -128,6 +128,7 @@ table{
   .spec-scroll.wide :is(td, th) { min-width: 54px; }
 }
 app-slider .slide-description p { margin: 0 0 6px; }
+app-slider .slide-description > :last-child { margin-bottom: 0; }
 
 input[type="text"],
 input[type="email"],

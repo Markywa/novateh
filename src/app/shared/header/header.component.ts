@@ -135,8 +135,9 @@ export class HeaderComponent {
 
       // На клиенте создаем полноценный Observable
       return fromEvent(window, 'resize').pipe(
-        throttleTime(100),
+        throttleTime(100, undefined, { leading: true, trailing: true }),
         map(() => window.innerWidth <= 850),
+        distinctUntilChanged(),
         startWith(this.checkIsMobile()),
         shareReplay(1) // Кешируем последнее значение
       );

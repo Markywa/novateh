@@ -1,6 +1,6 @@
 <div class="container-slider">
     <!-- Фоновое изображение слайдера -->
-    <img class="container-slider__img" [src]="backgroundImage" alt="slider background">
+    <img class="container-slider__img" [src]="backgroundImage" alt="">
 
     <!-- Контент слайдера поверх фона -->
     <div class="slider-content" *ngIf="slides.length > 0">
@@ -8,11 +8,12 @@
              (touchstart)="onTouchStart($event)"
              (touchmove)="onTouchMove($event)"
              (touchend)="onTouchEnd()"
+             (touchcancel)="cancelDrag()"
              (mousedown)="onMouseDown($event)">
             <div class="slider-track" 
                  [style.transform]="'translateX(calc(-' + (currentIndex * 100) + '% + ' + dragOffset + 'px))'"
                  [style.transition]="isDragging ? 'none' : 'transform 0.5s ease-in-out'">
-                <div class="slide" *ngFor="let slide of slides; let i = index">
+                <div class="slide" *ngFor="let slide of slides; let i = index" [attr.inert]="i === currentIndex ? null : ''">
                     <div class="slide-left">
                         <img [src]="environment.baseUrl + slide.imageSrc" [alt]="slide.title">
                     </div>
@@ -31,11 +32,13 @@
 
         <!-- Пагинация снизу по центру -->
         <div class="slider-pagination" *ngIf="slides.length > 1">
-            <span class="dot" 
+            <button type="button" class="dot"
                   *ngFor="let slide of slides; let i = index"
+                  [attr.aria-label]="'Показать слайд: ' + slide.title"
+                  [attr.aria-pressed]="i === currentIndex"
                   [class.active]="i === currentIndex"
                   (click)="goToSlide(i)">
-            </span>
+            </button>
         </div>
     </div>
 </div>

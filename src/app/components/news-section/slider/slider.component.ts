@@ -108,20 +108,12 @@ export class SliderComponent implements OnInit, AfterViewInit, OnChanges {
 
   // Touch events for mobile
   onTouchStart(event: TouchEvent): void {
-    const target = event.target as HTMLElement;
-    const isButton = target.closest('button') !== null;
-    
-    if (isButton) {
-        return;
-    }
-    
-    event.preventDefault();
+    if (event.touches.length !== 1 || (event.target as Element).closest('a, button')) return;
     this.startDrag(event.touches[0].clientX);
   } 
 
   onTouchMove(event: TouchEvent): void {
     if (!this.isDragging) return;
-    event.preventDefault();
     this.dragCurrentX = event.touches[0].clientX;
     this.updateDragOffset();
   }
@@ -132,6 +124,7 @@ export class SliderComponent implements OnInit, AfterViewInit, OnChanges {
 
   // Mouse events for desktop testing
   onMouseDown(event: MouseEvent): void {
+    if (event.button !== 0 || (event.target as Element).closest('a, button')) return;
     event.preventDefault();
     this.startDrag(event.clientX);
   }
@@ -196,7 +189,11 @@ export class SliderComponent implements OnInit, AfterViewInit, OnChanges {
       }
     }
     
-    // Сбрасываем состояние перетаскивания
+    this.cancelDrag();
+  }
+
+  cancelDrag(): void {
+    if (!this.isDragging) return;
     this.isDragging = false;
     this.dragOffset = 0;
     

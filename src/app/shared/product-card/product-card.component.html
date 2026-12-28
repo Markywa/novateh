@@ -1,6 +1,6 @@
 <a class="container" [routerLink]="['/product', productItem.slug]" [attr.aria-label]="productItem.name">
-    <div class="container-img white">
-        <img [class.small]="!imagePath" class="container-img"
+    <div class="container-img">
+        <img [class.small]="!imagePath"
              [src]="imagePath ? environment.baseUrl + imagePath : 'assets/images/no-image2.png'"
              [alt]="imagePath ? productItem.name : ''">
     </div>

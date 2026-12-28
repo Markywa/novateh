@@ -3,6 +3,7 @@
   "include": [
     "src/app/services/seo/**/*.spec.ts",
     "src/app/pages/details-page/details-page.component.spec.ts",
+    "src/app/components/news-section/slider/slider.component.spec.ts",
     "src/app/services/catalog-views.service.spec.ts",
     "src/app/services/pipes/product-summary.pipe.spec.ts",
     "src/**/*.d.ts"
